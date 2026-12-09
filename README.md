@@ -24,10 +24,13 @@ Puis ouvrir http://localhost:8765.
 
 ## Déploiement
 
-Le site est publié par **GitHub Pages** : chaque push sur `main` lance le workflow
-`.github/workflows/pages.yml`, qui publie `index.html` et le logo. Le CV en PDF, qui contient
-l'e-mail et le téléphone, n'est plus publié.
-Adresse par défaut : https://fturhan.github.io/portfolio/
+**fatihturhan.dev** pointe vers le serveur (`77.216.137.180`), où une application statique
+Coolify publie la branche `main` de `fturhan/portfolio` à chaque push : **tous les fichiers du
+dépôt** sont servis. Rien de privé ne doit donc y entrer (le CV en PDF, qui contenait l'e-mail et
+le téléphone, en a été retiré).
+
+GitHub Pages publie aussi `main`, par le workflow `.github/workflows/pages.yml` (`index.html` et
+le logo seulement), sur https://fturhan.github.io/portfolio/.
 
 (`.gitlab-ci.yml` sert à l'ancien déploiement GitLab Pages, sur le remote `gitlab`.)
 
