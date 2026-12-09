@@ -36,6 +36,10 @@
             box-sizing: border-box;
         }
 
+        [hidden] {
+            display: none !important;
+        }
+
         html {
             scroll-behavior: smooth;
         }
@@ -468,20 +472,166 @@
         }
 
         /* Contact */
-        .big-mail {
-            display: inline-block;
-            font-size: clamp(24px, 5.6vw, 64px);
-            font-weight: 800;
-            letter-spacing: -0.035em;
-            line-height: 1.05;
-            text-decoration: none;
-            border-bottom: 3px solid var(--ink);
-            overflow-wrap: anywhere;
+        .hero-side {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
         }
 
-        .big-mail:hover {
+        button.btn {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .big-cta {
+            padding: 0;
+            background: none;
+            border: 0;
+            border-bottom: 3px solid var(--ink);
+            color: var(--ink);
+            font: 800 clamp(32px, 5.6vw, 64px)/1.05 'Archivo', system-ui, sans-serif;
+            letter-spacing: -0.035em;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .big-cta:hover {
             color: var(--accent);
             border-color: var(--accent);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
+
+        /* Contact form */
+        .dialog {
+            width: min(600px, calc(100vw - 32px));
+            max-height: calc(100vh - 32px);
+            padding: 0;
+            border: 1px solid var(--ink);
+            background: var(--bg);
+            color: var(--ink);
+        }
+
+        .dialog::backdrop {
+            background: rgba(17, 17, 17, 0.55);
+        }
+
+        .dialog-body {
+            padding: 24px 28px 28px;
+        }
+
+        .dialog-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 14px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        .dialog-head h2 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .dialog-close {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--ink);
+            background: none;
+            font-size: 22px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .dialog-close:hover {
+            color: #fff;
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-intro {
+            margin: 0;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form label {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form label small {
+            color: var(--muted);
+            font-size: inherit;
+            font-weight: 400;
+        }
+
+        .form input,
+        .form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--ink);
+            border-radius: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 400 16px/1.4 'Archivo', system-ui, sans-serif;
+        }
+
+        .form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form .btn {
+            align-self: flex-start;
+        }
+
+        .form .btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .hp {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .form-status {
+            margin: 0;
+            min-height: 1.4em;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .form-status.error {
+            color: #b3261e;
+        }
+
+        .form-done p {
+            margin: 0 0 20px;
         }
 
         .contact-line {
@@ -576,6 +726,14 @@
                 grid-template-columns: 1fr;
                 gap: 16px;
             }
+
+            .field-row {
+                grid-template-columns: 1fr;
+            }
+
+            .dialog-body {
+                padding: 20px 16px 24px;
+            }
         }
     </style>
 </head>
@@ -607,17 +765,16 @@
                     plus de 10 ans d’expérience, j’interviens sur des projets à fort impact — de la conception
                     d’architectures robustes à la mise en production CI/CD.
                 </p>
+                <div class="hero-side">
                 <dl class="contact">
-                    <dt>Email</dt>
-                    <dd><a href="mailto:fatih.turhan@outlook.fr">fatih.turhan@outlook.fr</a></dd>
-                    <dt>Téléphone</dt>
-                    <dd><a href="tel:+33636845738">06.36.84.57.38</a></dd>
                     <dt>Basé à</dt>
                     <dd>Strasbourg</dd>
                     <dt>LinkedIn</dt>
                     <dd><a href="https://linkedin.com/in/fatih-turhan" target="_blank" rel="noopener">in/fatih-turhan
                             ↗</a></dd>
                 </dl>
+                <button type="button" class="btn" data-contact>Me contacter</button>
+                </div>
             </div>
         </section>
 
@@ -1005,9 +1162,8 @@
             </div>
 
             <div>
-                <a class="big-mail" href="mailto:fatih.turhan@outlook.fr">fatih.turhan@outlook.fr</a>
+                <button type="button" class="big-cta" data-contact>Me contacter <span aria-hidden="true">→</span></button>
                 <p class="contact-line">
-                    <a href="tel:+33636845738">06.36.84.57.38</a>
                     <span>Strasbourg</span>
                     <a href="https://linkedin.com/in/fatih-turhan" target="_blank" rel="noopener">LinkedIn ↗</a>
                 </p>
@@ -1019,6 +1175,95 @@
         <span>© 2026 Fatih Turhan</span>
         <span>fatihturhan.dev</span>
     </footer>
+
+    <!-- Messages go to Brainfolio's /contact, which only takes them from this site's address. -->
+    <dialog id="contact-dialog" class="dialog" aria-labelledby="contact-title">
+        <div class="dialog-body">
+            <div class="dialog-head">
+                <h2 id="contact-title">Me contacter</h2>
+                <button type="button" class="dialog-close" data-close aria-label="Fermer">×</button>
+            </div>
+            <form id="contact-form" class="form" action="https://brainfolio.fatihturhan.dev/contact" method="post">
+                <p class="form-intro">Une mission, un projet, une question ? Laissez-moi un message, je vous réponds par
+                    e-mail.</p>
+                <div class="field-row">
+                    <label>Nom<input name="name" autocomplete="name" required maxlength="120"></label>
+                    <label><span>Société <small>(facultatif)</small></span><input name="company" autocomplete="organization"
+                            maxlength="200"></label>
+                </div>
+                <label>E-mail<input name="email" type="email" autocomplete="email" required maxlength="255"></label>
+                <label>Message<textarea name="message" rows="6" required maxlength="5000"></textarea></label>
+                <div class="hp" aria-hidden="true"><label>Site web<input name="website" tabindex="-1"
+                            autocomplete="off"></label></div>
+                <p id="contact-status" class="form-status" role="status"></p>
+                <button type="submit" class="btn">Envoyer</button>
+            </form>
+            <div id="contact-done" class="form-done" hidden>
+                <p><b>Merci, votre message est bien parti.</b> Je vous réponds rapidement par e-mail.</p>
+                <button type="button" class="btn ghost" data-close>Fermer</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        (() => {
+            const dialog = document.getElementById('contact-dialog');
+            const form = document.getElementById('contact-form');
+            const done = document.getElementById('contact-done');
+            const status = document.getElementById('contact-status');
+            const fail = "L'envoi a échoué. Réessayez dans un instant, ou écrivez-moi sur LinkedIn.";
+
+            function say(text, error) {
+                status.textContent = text;
+                status.classList.toggle('error', Boolean(error));
+            }
+
+            for (const button of document.querySelectorAll('[data-contact]')) {
+                button.addEventListener('click', () => {
+                    form.hidden = false;
+                    done.hidden = true;
+                    say('');
+                    dialog.showModal();
+                    form.elements.name.focus();
+                });
+            }
+            for (const button of document.querySelectorAll('[data-close]')) {
+                button.addEventListener('click', () => dialog.close());
+            }
+            // A click on the backdrop closes it too.
+            dialog.addEventListener('click', (event) => {
+                if (event.target === dialog) dialog.close();
+            });
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const submit = form.querySelector('[type=submit]');
+                submit.disabled = true;
+                say('Envoi…');
+                try {
+                    const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+                    if (response.ok) {
+                        say('');
+                        form.reset();
+                        form.hidden = true;
+                        done.hidden = false;
+                        done.querySelector('button').focus();
+                        return;
+                    }
+                    let detail = fail;
+                    try {
+                        const body = await response.json();
+                        if (typeof body.detail === 'string') detail = body.detail;
+                    } catch { }
+                    say(detail, true);
+                } catch {
+                    say(fail, true);
+                } finally {
+                    submit.disabled = false;
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

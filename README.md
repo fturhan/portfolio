@@ -1,9 +1,18 @@
 # Portfolio — fatihturhan.dev
 
 CV en ligne de Fatih Turhan : une seule page statique (`index.html`, CSS écrit à la main, police
-Archivo depuis Google Fonts), sans JavaScript ni étape de build.
+Archivo depuis Google Fonts), sans étape de build. Le seul JavaScript est celui du formulaire de contact.
 
 Sections : projets en cours, expérience, compétences, formation, langues, contact.
+
+## Formulaire de contact
+
+La page n'affiche ni e-mail ni téléphone. Les boutons « Me contacter » ouvrent un formulaire qui
+envoie le message à **Brainfolio** (`https://brainfolio.fatihturhan.dev/contact`, l'attribut
+`action` du formulaire) : il arrive dans la boîte de tri de Brainfolio, et par e-mail si Brainfolio
+a un SMTP configuré. Brainfolio n'accepte ces messages que depuis l'adresse enregistrée sur sa page
+**Portfolio** (`https://fatihturhan.dev`) : en local, le formulaire est refusé, sauf à pointer
+l'`action` vers un Brainfolio local dont le portfolio est `http://localhost:8765`.
 
 ## Voir le site en local
 
@@ -16,7 +25,8 @@ Puis ouvrir http://localhost:8765.
 ## Déploiement
 
 Le site est publié par **GitHub Pages** : chaque push sur `main` lance le workflow
-`.github/workflows/pages.yml`, qui publie `index.html`, le CV en PDF et le logo.
+`.github/workflows/pages.yml`, qui publie `index.html` et le logo. Le CV en PDF, qui contient
+l'e-mail et le téléphone, n'est plus publié.
 Adresse par défaut : https://fturhan.github.io/portfolio/
 
 (`.gitlab-ci.yml` sert à l'ancien déploiement GitLab Pages, sur le remote `gitlab`.)

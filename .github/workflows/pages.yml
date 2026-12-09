@@ -27,7 +27,7 @@ jobs:
       - name: Préparer le site
         run: |
           mkdir _site
-          cp index.html CV_Fatih_Turhan_detailed_compressed.pdf iut_logo.png _site/
+          cp index.html iut_logo.png _site/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
