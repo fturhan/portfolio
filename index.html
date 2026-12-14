@@ -249,6 +249,26 @@
             margin: 0;
         }
 
+        .proj-head {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .proj-logo {
+            width: 52px;
+            height: 52px;
+            flex: none;
+            border-radius: 12px;
+        }
+
+        /* A mark without its own background gets a tile, like the app icons. */
+        .proj-logo.tile {
+            background: #fff;
+            border: 1px solid var(--rule);
+            padding: 5px;
+        }
+
         .sub {
             color: var(--muted);
             margin: 4px 0 0;
@@ -790,9 +810,12 @@
                 <!-- Ecoroulez -->
                 <article class="proj">
                     <span class="idx">01</span>
-                    <div>
-                        <h3>Ecoroulez</h3>
-                        <p class="sub">Le carburant le moins cher autour de vous</p>
+                    <div class="proj-head">
+                        <img class="proj-logo" src="logos/ecoroulez.svg" alt="" width="52" height="52">
+                        <div>
+                            <h3>Ecoroulez</h3>
+                            <p class="sub">Le carburant le moins cher autour de vous</p>
+                        </div>
                     </div>
                     <span class="status live">En ligne</span>
                     <div class="proj-body">
@@ -822,9 +845,12 @@
                 <!-- PoliScope -->
                 <article class="proj">
                     <span class="idx">02</span>
-                    <div>
-                        <h3>PoliScope</h3>
-                        <p class="sub">La politique par les faits</p>
+                    <div class="proj-head">
+                        <img class="proj-logo tile" src="logos/poliscope.svg" alt="" width="52" height="52">
+                        <div>
+                            <h3>PoliScope</h3>
+                            <p class="sub">La politique par les faits</p>
+                        </div>
                     </div>
                     <span class="status live">En ligne</span>
                     <div class="proj-body">
@@ -893,9 +919,12 @@
                 <!-- Brainfolio -->
                 <article class="proj">
                     <span class="idx">05</span>
-                    <div>
-                        <h3>Brainfolio</h3>
-                        <p class="sub">Le suivi des échanges avec les recruteurs</p>
+                    <div class="proj-head">
+                        <img class="proj-logo" src="logos/brainfolio.svg" alt="" width="52" height="52">
+                        <div>
+                            <h3>Brainfolio</h3>
+                            <p class="sub">Le suivi des échanges avec les recruteurs</p>
+                        </div>
                     </div>
                     <span class="status">En conception</span>
                     <div class="proj-body">
@@ -922,7 +951,7 @@
 
             <div>
                 <article class="row">
-                    <span class="when">Mars 2024 – Présent</span>
+                    <span class="when">Mars 2024 – Fév. 2026</span>
                     <div>
                         <h3>Guiild / Jiliti</h3>
                         <p class="role">Senior Développeur Python / Django</p>
