@@ -1,7 +1,27 @@
 # Portfolio — fatihturhan.dev
 
 CV en ligne de Fatih Turhan : une seule page statique (`index.html`, CSS écrit à la main, police
-Archivo depuis Google Fonts), sans étape de build. Le seul JavaScript est celui du formulaire de contact.
+Archivo depuis Google Fonts), sans étape de build. Deux scripts en bas de page : le formulaire de
+contact, et quatre animations :
+
+- **Hero 3D** : champ de cubes qui suit la souris (Three.js r128 depuis cdnjs, chargé seulement
+  au-delà de 820 px de large) ;
+- **Cartes projet** qui s'inclinent au survol, avec un décalage orange (souris uniquement) ;
+- **Sphère de compétences** qu'on fait tourner à la souris ou au doigt ;
+- **Grille de points** qui s'écarte autour du curseur dans la section Contact.
+
+Les animations s'arrêtent hors de l'écran et restent figées si le système demande de réduire
+les animations (`prefers-reduced-motion`). Sans JavaScript, la page reste complète.
+
+Logos :
+
+- `logos/` : logos des projets (SVG) et des entreprises et écoles (PNG recadrés sur fond blanc,
+  en gris jusqu'au survol de la ligne). Le logo de l'IUT reste à la racine (`iut_logo.png`). Les
+  entreprises sans logo ont un monogramme (`<span class="logo mono">`) ; pour le remplacer,
+  déposer le fichier dans `logos/` et mettre une balise `<img>` à la place des initiales.
+- `assets/tech/` : icônes de technos tirées de [Simple Icons](https://simpleicons.org) (CC0), en
+  noir par défaut et dans la couleur de la marque au survol. La table libellé → icône est en haut
+  du script (`TECH`) : un libellé absent de la table s'affiche sans icône.
 
 Sections : projets en cours, expérience, compétences, formation, langues, contact.
 
