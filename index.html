@@ -392,6 +392,66 @@
             color: var(--muted);
         }
 
+        /* Logos d'entreprises */
+        .co {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 96px;
+            height: 44px;
+            padding: 5px 8px;
+            border: 1px solid var(--rule);
+            background: var(--bg);
+            transition: border-color .2s;
+        }
+
+        .logo img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: grayscale(1);
+            opacity: .75;
+            transition: filter .2s, opacity .2s;
+        }
+
+        .logo.mono {
+            border-color: var(--ink);
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .row:hover .logo {
+            border-color: var(--ink);
+        }
+
+        .row:hover .logo img {
+            filter: none;
+            opacity: 1;
+        }
+
+        .row:hover .logo.mono {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .row.compact .logo {
+            width: 80px;
+            height: 36px;
+            padding: 4px 6px;
+        }
+
+        .row.compact .logo.mono {
+            font-size: 12px;
+        }
+
         /* Experience and education rows */
         .row {
             display: grid;
@@ -953,7 +1013,7 @@
                 <article class="row">
                     <span class="when">Mars 2024 – Fév. 2026</span>
                     <div>
-                        <h3>Guiild / Jiliti</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="logos/jiliti.png" alt="" loading="lazy"></span>Guiild / Jiliti</h3>
                         <p class="role">Senior Développeur Python / Django</p>
                         <p>Mission Python/Django chez Jiliti en tant que Développeur Senior. Création d'un nouvel outil
                             interne permettant la gestion des devis, des contrats, de la sous-traitance, des projets
@@ -971,7 +1031,7 @@
                 <article class="row">
                     <span class="when">Oct. 2023 – Fév. 2024</span>
                     <div>
-                        <h3>Jumbo Mana</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="logos/jumbomana.png" alt="" loading="lazy"></span>Jumbo Mana</h3>
                         <p class="role">DevOps Python</p>
                         <p>Intervention sur divers projets IA : Chatbot, Voice generation, LipSyncing. Mise en place
                             d'architectures robustes pour des services à haute performance.</p>
@@ -988,7 +1048,7 @@
                 <article class="row">
                     <span class="when">Jan. 2023 – Oct. 2023</span>
                     <div>
-                        <h3>Freelance</h3>
+                        <h3 class="co"><span class="logo mono" aria-hidden="true">FT</span>Freelance</h3>
                         <p class="role">Senior Web Developer</p>
                         <p>Missions full-stack : création d'API, front-end, optimisation et déploiement.</p>
                         <ul class="points">
@@ -1004,7 +1064,7 @@
                 <article class="row">
                     <span class="when">Avr. 2023 – Sept. 2023</span>
                     <div>
-                        <h3>Indépendant</h3>
+                        <h3 class="co"><span class="logo mono" aria-hidden="true">FT</span>Indépendant</h3>
                         <p class="role">Développeur FullStack confirmé</p>
                         <p>Réalisation d'un POC d'application mobile (marketplace C2C) avec Flutter et backend Django.
                         </p>
@@ -1020,7 +1080,7 @@
                 <article class="row">
                     <span class="when">Sept. 2022 – Janv. 2023</span>
                     <div>
-                        <h3>Fieldbox</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="logos/fieldbox.png" alt="" loading="lazy"></span>Fieldbox</h3>
                         <p class="role">Développeur Django</p>
                         <p>Surveillance de bateaux via capteurs de feu et de gaz sur une plateforme centralisée.</p>
                         <ul class="points">
@@ -1034,7 +1094,7 @@
                 <article class="row">
                     <span class="when">Janv. 2022 – Mai 2022</span>
                     <div>
-                        <h3>Makersquad</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="logos/enygea.png" alt="" loading="lazy"></span>Makersquad</h3>
                         <p class="role">Expert Python / Django</p>
                         <p>Evolution de l'espace client pour Enygea. Mise en place de tunnels de commande et
                             synchronisation ERP.</p>
@@ -1044,7 +1104,7 @@
                 <article class="row">
                     <span class="when">Sept. 2021 – Déc. 2021</span>
                     <div>
-                        <h3>Merck Group</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="logos/merck.png" alt="" loading="lazy"></span>Merck Group</h3>
                         <p class="role">Développeur NodeJS</p>
                         <p>Participation au POC du service innovation (microservices NodeJS / NestJS).</p>
                     </div>
@@ -1053,7 +1113,7 @@
                 <article class="row">
                     <span class="when">Oct. 2019 – Mars 2020</span>
                     <div>
-                        <h3>Meetips</h3>
+                        <h3 class="co"><span class="logo mono" aria-hidden="true">MT</span>Meetips</h3>
                         <p class="role">Développeur FullStack confirmé</p>
                         <p>POC : création d'un concept de campagne de dons via visionnage de publicité
                             (Django/Flutter).</p>
@@ -1063,7 +1123,7 @@
                 <article class="row compact">
                     <span class="when">2018 – 2019</span>
                     <div>
-                        <h3>Catalyse IT</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="logos/catalyseit.png" alt="" loading="lazy"></span>Catalyse IT</h3>
                         <p class="role">Ingénieur d'évaluation et développement — Angular / Java Spring</p>
                     </div>
                 </article>
@@ -1071,7 +1131,7 @@
                 <article class="row compact">
                     <span class="when">2016 – 2017</span>
                     <div>
-                        <h3>VHM Groupe</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="logos/vhm.png" alt="" loading="lazy"></span>VHM Groupe</h3>
                         <p class="role">Développeur web — VB.NET / AngularJS</p>
                     </div>
                 </article>
@@ -1079,7 +1139,7 @@
                 <article class="row compact">
                     <span class="when">2015 – 2016</span>
                     <div>
-                        <h3>SFERENO</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="logos/sfereno.png" alt="" loading="lazy"></span>SFERENO</h3>
                         <p class="role">Développeur web — Python / Django / AngularJS</p>
                     </div>
                 </article>
@@ -1140,28 +1200,28 @@
                 <article class="row compact">
                     <span class="when">2020 – 2021</span>
                     <div>
-                        <h3>OpenClassrooms</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="logos/openclassrooms.png" alt="" loading="lazy"></span>OpenClassrooms</h3>
                         <p class="role">Tech Lead (Master 2) — Ingénierie informatique</p>
                     </div>
                 </article>
                 <article class="row compact">
                     <span class="when">2016 – 2017</span>
                     <div>
-                        <h3>IUT Schuman</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="iut_logo.png" alt="" loading="lazy"></span>IUT Schuman</h3>
                         <p class="role">Licence Professionnelle Informatique</p>
                     </div>
                 </article>
                 <article class="row compact">
                     <span class="when">2013 – 2016</span>
                     <div>
-                        <h3>IUT Schuman</h3>
+                        <h3 class="co"><span class="logo" aria-hidden="true"><img src="iut_logo.png" alt="" loading="lazy"></span>IUT Schuman</h3>
                         <p class="role">DUT Informatique</p>
                     </div>
                 </article>
                 <article class="row compact">
                     <span class="when">2010 – 2013</span>
                     <div>
-                        <h3>Lycée Couffignal</h3>
+                        <h3 class="co"><span class="logo mono" aria-hidden="true">LC</span>Lycée Couffignal</h3>
                         <p class="role">Baccalauréat scientifique</p>
                     </div>
                 </article>
